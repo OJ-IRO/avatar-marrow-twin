@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+build/
+source-papers/*.pdf
+data/raw/inspiration4/*.csv
+.DS_Store

@@ -1,0 +1,36 @@
+{
+  "source": "Chou et al. 2020 Supplementary Fig. 5, raster page digitised at 400 dpi",
+  "method": "bar-top pixel rows converted through axis tick calibration",
+  "panels": {
+    "Fig 5a total": {
+      "status": "ok",
+      "pct_of_control": {
+        "0Gy": 100.0,
+        "1Gy": 71.2,
+        "2Gy": 40.6,
+        "4Gy": 16.4
+      },
+      "control_value": 99.04
+    },
+    "Fig 5a CD34+": {
+      "status": "ok",
+      "pct_of_control": {
+        "0Gy": 100.0,
+        "1Gy": 26.7,
+        "2Gy": 7.8,
+        "4Gy": 0.7
+      },
+      "control_value": 95.04
+    },
+    "Fig 5b total": {
+      "status": "bar count mismatch",
+      "found": 0,
+      "expected": 3
+    },
+    "Fig 5b CD34+": {
+      "status": "bar count mismatch",
+      "found": 2,
+      "expected": 3
+    }
+  }
+}

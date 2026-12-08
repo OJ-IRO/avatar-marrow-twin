@@ -1,0 +1,57 @@
+{
+  "source": "Chou et al. 2020, Fig. 4, vector extraction",
+  "method": "filled-rectangle heights from the PDF content stream, each group normalised to its own control bar",
+  "fig4b_radiation_pct_of_0Gy": {
+    "E1": {
+      "0Gy": 100.0,
+      "1Gy": 45.7,
+      "4Gy": 1.5,
+      "eyeball_1Gy": 42,
+      "eyeball_4Gy": 5
+    },
+    "N1": {
+      "0Gy": 100.0,
+      "1Gy": 76.8,
+      "4Gy": 13.5,
+      "eyeball_1Gy": 78,
+      "eyeball_4Gy": 12
+    },
+    "E3": {
+      "0Gy": 100.0,
+      "1Gy": 76.6,
+      "4Gy": 37.3,
+      "eyeball_1Gy": 75,
+      "eyeball_4Gy": 38
+    },
+    "N2": {
+      "0Gy": 100.0,
+      "1Gy": 88.7,
+      "4Gy": 37.4,
+      "eyeball_1Gy": 88,
+      "eyeball_4Gy": 35
+    }
+  },
+  "fig4a_drug_pct_of_untreated": {
+    "E1": [
+      100.0,
+      15.7,
+      62.8
+    ],
+    "E3": [
+      100.0,
+      71.5,
+      90.4
+    ],
+    "N1": [
+      100.0,
+      49.1,
+      20.4
+    ],
+    "N2": [
+      100.0,
+      85.8,
+      91.2
+    ]
+  },
+  "note": "Supplementary figures are bitmap images in the PDF and cannot be extracted this way; CD34+ and total-cell anchors remain figure reads."
+}

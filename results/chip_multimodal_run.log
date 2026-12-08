@@ -1,0 +1,54 @@
+forward-model check vs run_chip_radiation: max |diff| 5.7e-06 log units
+
+============================================================================
+PART 1  Three readings, each fitted to the real Chou et al. cytometry
+============================================================================
+
+  DIFFERENTIATE  fitted 1.27x   held out 1.37x   five donors 1.39x
+    alpha  S 1.45  N1 0.11  E1 0.11  N2 0.11  E3 0.11   kappa 0.40/Gy
+
+  KILL           fitted 1.71x   held out 1.29x   five donors 1.40x
+    alpha  S 1.52  N1 0.42  E1 0.84  N2 0.00  E3 0.00
+
+  RETAIN         fitted 1.15x   held out 1.26x   five donors 1.49x
+    alpha  S 1.52  N1 0.58  E1 1.22  N2 0.00  E3 0.00   eta 1.46/Gy
+
+============================================================================
+PART 2  Differentiate vs retain at known truth (noiseless misfit)
+============================================================================
+
+  truth = differentiate
+    cytometry only                       D     2.87   P(correct) ~ 0.88
+    + scRNA composition                  D     5.65   P(correct) ~ 0.95
+    + cycle phase                        D     5.68   P(correct) ~ 0.95
+    + RNA velocity (sigma_v 0.15)        D    23.01   P(correct) ~ 1.00
+    + RNA velocity (sigma_v 0.3)         D    10.01   P(correct) ~ 0.99
+    + RNA velocity (sigma_v 0.6)         D     6.76   P(correct) ~ 0.97
+    + RNA velocity (sigma_v 1)           D     6.07   P(correct) ~ 0.96
+
+  truth = retain
+    cytometry only                       D    14.64   P(correct) ~ 1.00
+    + scRNA composition                  D    30.84   P(correct) ~ 1.00
+    + cycle phase                        D    30.86   P(correct) ~ 1.00
+    + RNA velocity (sigma_v 0.15)        D    49.77   P(correct) ~ 1.00
+    + RNA velocity (sigma_v 0.3)         D    35.62   P(correct) ~ 1.00
+    + RNA velocity (sigma_v 0.6)         D    32.05   P(correct) ~ 1.00
+    + RNA velocity (sigma_v 1)           D    31.29   P(correct) ~ 1.00
+
+============================================================================
+PART 3  Monte Carlo, 200 noisy replicates per cell
+============================================================================
+
+  truth = differentiate
+    cytometry only         P(correct) 0.73   median log LR    1.85
+    + scRNA composition    P(correct) 0.94   median log LR    5.13
+    + cycle phase          P(correct) 0.91   median log LR    4.45
+    + RNA velocity         P(correct) 0.98   median log LR    9.09
+
+  truth = retain
+    cytometry only         P(correct) 1.00   median log LR   15.51
+    + scRNA composition    P(correct) 1.00   median log LR   31.59
+    + cycle phase          P(correct) 1.00   median log LR   32.22
+    + RNA velocity         P(correct) 1.00   median log LR   34.86
+
+wrote results/chip_multimodal.json   (296 s)
