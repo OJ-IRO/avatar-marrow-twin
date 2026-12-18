@@ -38,19 +38,19 @@ def fig_calibration(theta):
     t = np.linspace(0.01, 28, 320)
     R = ct.readouts(ct.simulate(theta, t))
     for key, col, lab, lw in (("total", INK, "all cells", 3.0),
-                              ("neutrophil", BLUE, "neutrophil", 2.4),
-                              ("erythroid", RED, "erythroid", 2.4),
-                              ("S", GREEN, "CD34+ stem", 2.4)):
+                              ("neutrophil", BLUE, "white cells", 2.4),
+                              ("erythroid", RED, "red cells", 2.4),
+                              ("S", GREEN, "stem cells", 2.4)):
         ax.plot(t, R[key], color=col, lw=lw, label=lab)
     for x, y, c in [(28, 2.7e6, INK), (13, 4.0e4, GREEN), (28, 1.0e4, GREEN),
                     (10, 5.0e5, BLUE), (19, 1.9e6, BLUE), (28, 2.3e6, BLUE),
                     (10, 2.0e5, RED), (19, 3.3e5, RED), (28, 3.3e5, RED)]:
         ax.plot(x, y, "o", mfc=BG, mec=c, mew=2.4, ms=13, zorder=5)
     ax.set_yscale("log"); ax.set_xlabel("day"); ax.set_ylabel("cells per chip")
-    ax.set_ylim(3e3, 7e6); ax.set_xlim(0, 29)
-    ax.legend(frameon=False, loc="lower right", ncol=2)
-    ax.annotate("circles = the nine published anchors\nlines = model fitted to them"
-                "\nno radiation data used at this stage",
+    ax.set_ylim(1.5e3, 7e6); ax.set_xlim(0, 29)
+    ax.legend(frameon=False, loc="lower center", ncol=2,
+              bbox_to_anchor=(0.56, 0.0))
+    ax.annotate("circles = nine published values\nlines = the model",
                 xy=(0.03, 0.97), xycoords="axes fraction", va="top",
                 fontsize=16, color=BODY)
     style(ax); fig.tight_layout()
