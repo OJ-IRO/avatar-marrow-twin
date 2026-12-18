@@ -74,6 +74,8 @@ python src/run_partial_holdout.py
 
 ## Flight surgeon view (interactive demo)
 
+**Live: https://oj-iro.github.io/avatar-marrow-twin/**
+
 `docs/index.html` is a single web page that runs the fitted model in the
 browser. Pick a crew member, set a radiation dose, and see the forecast with
 its uncertainty. Open the file in any browser; it needs no server.
