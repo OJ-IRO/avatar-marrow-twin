@@ -72,6 +72,19 @@ python src/run_loao_inspiration4.py
 python src/run_partial_holdout.py
 ```
 
+## Flight surgeon view (interactive demo)
+
+`docs/index.html` is a single web page that runs the fitted model in the
+browser. Pick a crew member, set a radiation dose, and see the forecast with
+its uncertainty. Open the file in any browser; it needs no server.
+
+The crew in the demo is simulated, because real AVATAR results are not public
+yet. To check the page's model against the Python results:
+
+```bash
+node tests/check_page_model.js docs/index.html results/chip_mechanism_checks.json
+```
+
 ## Files
 
 - `src/chip_twin.py`: the model: eight compartments, dynamics, radiation survival
